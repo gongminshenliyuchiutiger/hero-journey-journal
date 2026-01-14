@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英雄之旅：喚醒心中的英雄</title>
+    <!-- 引入 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-brown: #5D4037;
+            --paper-bg: #fdfbf7;
+            --accent-gold: #FFD700;
+            --warrior-orange: #FF9800;
+            --guardian-blue: #2196F3;
+            --mastermind-purple: #9C27B0;
+            --champion-green: #4CAF50;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eaddcf;
+            background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 80px; /* Footer space */
+        }
+
+        /* ================= 網頁版樣式 (Screen) ================= */
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #3e2723, #5d4037);
+            color: #fff;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 0px #000;
+            color: var(--accent-gold);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .name-input-group {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 50px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .name-input-group label {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .name-input-group input {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            border: none;
+            width: 300px;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #555;
+            transition: 0.3s;
+            font-weight: bold;
+            border-bottom: 4px solid transparent;
+        }
+
+        nav button:hover {
+            background-color: #f4e7d7;
+            color: var(--primary-brown);
+        }
+
+        nav button.active {
+            color: var(--primary-brown);
+            border-bottom: 4px solid var(--primary-brown);
+            background-color: #fff8e1;
+        }
+
+        nav button i { margin-right: 8px; }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: var(--paper-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-height: 60vh;
+            display: none;
+            animation: fadeIn 0.6s ease;
+            position: relative;
+        }
+        /* 裝飾線條 */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px dashed #d7ccc8;
+            pointer-events: none;
+            border-radius: 10px;
+        }
+
+        .container.active-section { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            border-bottom: 3px double var(--primary-brown);
+            padding-bottom: 10px;
+            color: var(--primary-brown);
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        h3 { color: #555; margin-top: 25px; }
+
+        /* --- Intro Section --- */
+        .stage-card {
+            background: #fff;
+            border-left: 6px solid var(--primary-brown);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+        .stage-card:hover { transform: translateX(10px) scale(1.01); }
+        .stage-title { font-weight: 800; font-size: 1.4rem; color: #333; margin-bottom: 10px; display: flex; align-items: center; }
+        .stage-title i { margin-right: 15px; font-size: 1.8rem; }
+        .stage-desc { font-size: 1.1rem; line-height: 1.6; color: #666; }
+
+        /* --- Checklist Section --- */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+        .checklist-item:hover { background-color: #fff8e1; border-color: var(--accent-gold); }
+        .checklist-item input { margin-right: 20px; transform: scale(1.8); cursor: pointer; accent-color: var(--champion-green); }
+        .checklist-item label { font-size: 1.1rem; cursor: pointer; width: 100%; }
+        
+        .score-board {
+            background: linear-gradient(45deg, var(--primary-brown), #3e2723);
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Gear Section --- */
+        .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; position: relative; z-index: 2; }
+        .gear-card { color: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .gear-card:hover { transform: translateY(-5px); }
+        .gear-card h3 { color: #fff; margin-top: 0; font-size: 1.5rem; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 10px; }
+        .gear-card.warrior { background: linear-gradient(135deg, var(--warrior-orange), #f57c00); }
+        .gear-card.guardian { background: linear-gradient(135deg, var(--guardian-blue), #1976d2); }
+        .gear-card.mastermind { background: linear-gradient(135deg, var(--mastermind-purple), #7b1fa2); }
+        .gear-card.champion { background: linear-gradient(135deg, var(--champion-green), #388e3c); }
+        .gear-card ul { padding-left: 20px; line-height: 1.6; }
+
+        /* --- Language Section --- */
+        .lang-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; position: relative; z-index: 2; }
+        .flip-card { background-color: transparent; width: 100%; height: 140px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 10px rgba(0,0,0,0.15); border-radius: 15px; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; flex-direction: column; border-radius: 15px; padding: 10px; }
+        .flip-card-front { background-color: #fff; color: var(--primary-brown); border: 2px solid #e0e0e0; }
+        .flip-card-back { background-color: var(--primary-brown); color: var(--accent-gold); transform: rotateY(180deg); border: 2px solid var(--primary-brown); }
+        .word-yugambeh { font-size: 1.3rem; font-weight: bold; margin-bottom: 5px; }
+        .word-meaning { font-size: 1.1rem; font-weight: bold; color: #fff; }
+
+        /* --- Hero Types Section --- */
+        .hero-detail { display: flex; align-items: flex-start; margin-bottom: 30px; background: #fff; padding: 30px; border-radius: 20px; border-left: 15px solid #ccc; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; z-index: 2; }
+        .hero-detail.champion { border-color: var(--champion-green); }
+        .hero-detail.warrior { border-color: var(--warrior-orange); }
+        .hero-detail.guardian { border-color: var(--guardian-blue); }
+        .hero-detail.mastermind { border-color: var(--mastermind-purple); }
+        .hero-icon { font-size: 4rem; margin-right: 30px; min-width: 80px; text-align: center; padding-top: 10px; }
+        .hero-content h3 { margin-top: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-list-title { font-weight: bold; margin-top: 15px; display: block; color: #555; }
+        .hero-content ul { margin: 5px 0 15px 0; padding-left: 20px; color: #666; }
+
+        /* --- Quiz Section --- */
+        .quiz-btn { display: block; width: 100%; padding: 25px; margin: 15px 0; border: none; border-radius: 15px; font-size: 1.2rem; cursor: pointer; transition: 0.3s; background: #fff; color: #333; text-align: left; border: 2px solid #eee; position: relative; z-index: 2; box-shadow: 0 3px 5px rgba(0,0,0,0.05); }
+        .quiz-btn:hover { background: #fdfbf7; transform: translateY(-3px); border-color: var(--accent-gold); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .quiz-btn i { font-size: 1.5rem; margin-right: 15px; color: var(--primary-brown); vertical-align: middle; }
+        .quiz-result { display: none; text-align: center; padding: 40px; border-radius: 20px; color: #fff; animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); margin-bottom: 30px; position: relative; z-index: 2; }
+        
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Mascot */
+        #mascot {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 140px;
+            height: auto;
+            z-index: 9999;
+            cursor: grab;
+            filter: drop-shadow(0 0 5px cyan) drop-shadow(0 0 10px magenta);
+            animation: neonPulse 1.5s infinite alternate, jitter 3s infinite;
+            touch-action: none; 
+            transition: transform 0.1s;
+        }
+        #mascot:active { cursor: grabbing; transform: scale(1.1); }
+
+        @keyframes neonPulse {
+            0% { filter: drop-shadow(0 0 2px #ff00de) drop-shadow(0 0 5px #00ffff); }
+            100% { filter: drop-shadow(0 0 10px #ff00de) drop-shadow(0 0 15px #00ffff); }
+        }
+        @keyframes jitter {
+            0%, 100% { transform: rotate(0deg); }
+            5% { transform: rotate(2deg); }
+            10% { transform: rotate(-2deg); }
+            15% { transform: rotate(0deg); }
+        }
+
+        /* Footer & Print Button */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: #888;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 90;
+        }
+
+        .print-btn-container { text-align: center; margin-top: 40px; }
+        .print-btn {
+            background-color: var(--accent-gold);
+            color: #3e2723;
+            border: 3px solid #3e2723;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #3e2723;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .print-btn:active {
+            box-shadow: 0 0 0 #3e2723;
+            transform: translateY(6px);
+        }
+        .print-btn:hover { background-color: #ffea00; }
+
+        /* ================= PDF / 列印模式 (Print Mode) ================= */
+        #certificate-view { display: none; }
+
+        @media print {
+            /* 隱藏網頁元素 */
+            header, nav, footer, .container, #mascot, .print-btn, .print-btn-container {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                background-image: none !important;
+                padding: 0;
+                margin: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* 顯示證書區塊 */
+            #certificate-view {
+                display: block !important;
+                width: 100%;
+                min-height: 100vh;
+                padding: 40px;
+                border: 15px solid var(--primary-brown);
+                background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+                position: relative;
+                box-sizing: border-box;
+            }
+            
+            /* 證書內容排版 */
+            .cert-inner-border {
+                border: 2px solid #333;
+                height: 100%;
+                padding: 30px;
+                position: relative;
+            }
+
+            .cert-header {
+                text-align: center;
+                border-bottom: 3px double var(--primary-brown);
+                padding-bottom: 20px;
+                margin-bottom: 30px;
+            }
+
+            .cert-header h1 {
+                font-size: 3.5rem;
+                color: var(--primary-brown);
+                margin: 0;
+                font-family: serif;
+                text-transform: uppercase;
+                letter-spacing: 5px;
+            }
+            
+            .cert-header p {
+                font-size: 1.5rem;
+                font-style: italic;
+                color: #555;
+                margin-top: 10px;
+            }
+
+            .cert-body {
+                font-size: 1.2rem;
+                line-height: 1.8;
+                color: #222;
+            }
+
+            .cert-row {
+                margin-bottom: 25px;
+                padding: 15px;
+                background: rgba(255,255,255,0.8);
+                border-radius: 10px;
+                display: flex;
+                align-items: baseline;
+            }
+
+            .cert-label {
+                font-weight: bold;
+                font-size: 1.4rem;
+                color: var(--primary-brown);
+                width: 200px;
+                flex-shrink: 0;
+            }
+
+            .cert-value {
+                font-size: 1.6rem;
+                border-bottom: 2px dashed #888;
+                flex-grow: 1;
+                padding-left: 20px;
+                font-family: "Courier New", monospace;
+                font-weight: bold;
+            }
+
+            .cert-reflection-box {
+                margin-top: 30px;
+                border: 3px solid #ccc;
+                background: #fff;
+                padding: 20px;
+                border-radius: 15px;
+                min-height: 200px;
+            }
+            
+            .cert-reflection-title {
+                font-weight: bold;
+                color: var(--primary-brown);
+                margin-bottom: 10px;
+                display: block;
+                font-size: 1.3rem;
+            }
+
+            .cert-footer {
+                margin-top: 60px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+            }
+
+            .cert-signature {
+                text-align: center;
+                width: 250px;
+            }
+            .line { border-top: 2px solid #333; margin-bottom: 10px; height: 1px;}
+
+            .cert-mascot-img {
+                width: 150px;
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>The Hero's Journey</h1>
+        <p>喚醒你心中的英雄 | Awakening the Heroes Within</p>
+        <div class="name-input-group">
+            <label for="student-name"><i class="fas fa-quidditch"></i> 冒險者姓名：</label>
+            <input type="text" id="student-name" placeholder="請在此輸入你的名字">
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button onclick="showSection('intro')" class="active"><i class="fas fa-map-signs"></i> 1. 旅程階段</button>
+        <button onclick="showSection('prep')"><i class="fas fa-suitcase"></i> 2. 行前準備</button>
+        <button onclick="showSection('culture')"><i class="fas fa-globe-asia"></i> 3. 文化探索</button>
+        <button onclick="showSection('types')"><i class="fas fa-users"></i> 4. 英雄類型</button>
+        <button onclick="showSection('quiz')"><i class="fas fa-star"></i> 5. 自我測驗與證書</button>
+    </nav>
+
+    <!-- SECTION 1: Intro -->
+    <div id="intro" class="container active-section">
+        <h2><i class="fas fa-scroll"></i> 英雄之旅的四個階段 (Four Main Stages)</h2>
+        
+        <div class="stage-card">
+            <div class="stage-title">
+                <i class="fas fa-phone-volume" style="color:var(--accent-gold)"></i> 
+                1. 冒險的召喚 (The Call to Adventure)
+            </div>
+            <div class="stage-desc">
+                回應召喚並做好準備 (Answering the call and getting prepared)。<br>
+                跨越門檻，離開已知的世界。
+            </div>
+        </div>
+
+        <div class="stage-card">
+            <div class="stage-title">
+                <i class="fas fa-mountain" style="color:var(--warrior-orange)"></i> 
+                2. 探索任務 (The Quest)
+            </div>
+            <div class="stage-desc">
+                探索特殊地點並面對挑戰 (Exploring the special place and facing the challenges)。<br>
+                遇見導師、結交盟友、對抗惡龍。
+            </div>
+        </div>
+
+        <div class="stage-card">
+            <div class="stage-title">
+                <i class="fas fa-bolt" style="color:var(--mastermind-purple)"></i> 
+                3. 蛻變轉化 (The Transformation)
+            </div>
+            <div class="stage-desc">
+                發現你是哪種英雄 (Finding out what sort of hero you are)。<br>
+                在深淵中獲得獎賞，完成內在的轉變。
+            </div>
+        </div>
+
+        <div class="stage-card">
+            <div class="stage-title">
+                <i class="fas fa-home" style="color:var(--champion-green)"></i> 
+                4. 榮耀回歸 (The Return)
+            </div>
+            <div class="stage-desc">
+                回家講述你的故事 (Returning home to tell your story)。<br>
+                帶著新的智慧與力量，影響未來的世界。
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; color:#aaa;">
+            <i class="fas fa-route fa-3x"></i>
+        </div>
+    </div>
+
+    <!-- SECTION 2: Prep -->
+    <div id="prep" class="container">
+        <h2><i class="fas fa-clipboard-check"></i> 小木屋整潔挑戰 (Cabin Inspection)</h2>
+        <p>每天完成這些挑戰，看看你和盟友們如何互相支持！(20分滿分)</p>
+        
+        <div id="checklist-container">
+            <!-- Items injected by JS -->
+        </div>
+
+        <div class="score-board">
+            <i class="fas fa-star"></i> 今日得分： <span id="current-score">0</span> / 20
+        </div>
+
+        <h2><i class="fas fa-tshirt"></i> 裝備打包清單 (Preparing For Each Day)</h2>
+        <div class="gear-grid">
+            <div class="gear-card warrior">
+                <h3><i class="fas fa-fire"></i> WARRIOR (戰士)</h3>
+                <p><strong>活動：</strong> 衝浪 (Bodyboarding) & 攀岩 (Rock Climbing)</p>
+                <ul>
+                    <li>泳衣 (Swimwear) & 防磨衣 (Rashie)</li>
+                    <li>衝浪褲 (Boardshorts)</li>
+                    <li>夾腳拖 (Thongs)</li>
+                    <li>運動鞋與襪子 (Shoes & socks)</li>
+                    <li>襯衫與短褲 (Shirts & shorts)</li>
+                    <li>綁好頭髮，不戴首飾</li>
+                    <li>裝滿的水壺 (Full waterbottle)</li>
+                    <li>帽子與防曬 (Hat & sunscreen)</li>
+                </ul>
+            </div>
+            
+            <div class="gear-card mastermind">
+                <h3><i class="fas fa-brain"></i> MASTERMIND (策劃者)</h3>
+                <p><strong>活動：</strong> 步行 (Walking) & 思考挑戰</p>
+                <ul>
+                    <li>短褲 (Shorts)</li>
+                    <li>襯衫 (Shirt)</li>
+                    <li>舒適的鞋襪 (Shoes and socks)</li>
+                    <li>日記本與鉛筆 (Journal and pencil)</li>
+                    <li>裝滿的水壺 (Full water bottle)</li>
+                    <li>帽子與防曬 (Hat & sunscreen)</li>
+                </ul>
+            </div>
+
+            <div class="gear-card champion">
+                <h3><i class="fas fa-leaf"></i> CHAMPION (冠軍)</h3>
+                <p><strong>活動：</strong> 徒步 (Walking First)</p>
+                <ul>
+                    <li>鞋子與襪子 (Shoes & socks)</li>
+                    <li>襯衫與短褲 (Shirts & shorts)</li>
+                    <li>外套/套頭衫 (Jumper if cool)</li>
+                    <li>帽子與防曬乳 (Hat & sunscreen)</li>
+                    <li>裡面穿著泳衣 (Wear swimwear underneath)</li>
+                    <li>雨衣 (Raincoat if needed)</li>
+                    <li>裝滿的水壺</li>
+                    <li>濕鞋 (Wet shoes)</li>
+                </ul>
+            </div>
+
+            <div class="gear-card guardian">
+                <h3><i class="fas fa-shield-alt"></i> GUARDIAN (守護者)</h3>
+                <p><strong>活動：</strong> 獨木舟 (Kayaking First)</p>
+                <ul>
+                    <li>泳衣 (Swimwear)</li>
+                    <li>衝浪褲 (Boardshorts)</li>
+                    <li>濕鞋 (Wet shoes)</li>
+                    <li>防磨衣 (Wet shirt / rashie)</li>
+                    <li>外套/套頭衫 (Jumper if cool)</li>
+                    <li>帽子與防曬 (Hat & sunscreen)</li>
+                    <li>裝滿的水壺 (Full water bottle)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: Culture -->
+    <div id="culture" class="container">
+        <h2><i class="fas fa-language"></i> 尤甘比語 (Yugambeh Language)</h2>
+        <p>這是一個特別的地方。透過語言，我們尊重土地與文化。</p>
+        <p style="background:#eee; padding:10px; border-radius:5px; display:inline-block;">
+            <strong>試著說：</strong> <em>Jingeri Wallull Wahlu!</em> (你好，你好嗎？)
+        </p>
+
+        <h3>一般對話 (General Conversation)</h3>
+        <div class="lang-grid" id="lang-grid-general"></div>
+
+        <h3>自然環境 (Natural Environment)</h3>
+        <div class="lang-grid" id="lang-grid-nature"></div>
+        
+        <h3>日常用語 (Everyday Language)</h3>
+        <div class="lang-grid" id="lang-grid-daily"></div>
+
+        <div style="margin-top: 40px; border-top: 2px dashed #ccc; padding-top: 20px;">
+            <h3><i class="fas fa-compass"></i> 你的探索任務</h3>
+            <p><strong>YOUR PURPOSE:</strong> 發現為什麼這個區域是一個特別的地方，並為旅程做好準備。</p>
+            <p><strong>YOUR QUEST:</strong> 探索新世界的許多環境、地點和歷史。</p>
+            <blockquote style="font-style: italic; color: #555; border-left: 5px solid var(--primary-brown); padding-left: 15px; margin: 20px 0;">
+                “You really know ‘Country’ When you walk it - walking the land prints the landscape like a map in your mind. In your mind you can see it, smell it, feel it.”<br>
+                (當你走在這片土地上，你才真正認識「國家」... 它會像地圖一樣印在你的腦海裡。)
+                <br>— Yugambeh Elder Joan McDermott
+            </blockquote>
+        </div>
+    </div>
+
+    <!-- SECTION 4: Types -->
+    <div id="types" class="container">
+        <h2><i class="fas fa-user-tag"></i> 四大英雄類型詳解</h2>
+        
+        <div class="hero-detail champion">
+            <div class="hero-icon" style="color: var(--champion-green);">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="hero-content">
+                <h3 style="color: var(--champion-green);">THE CHAMPION (冠軍)</h3>
+                <span class="hero-list-title">核心需求 (Core Needs):</span>
+                <ul>
+                    <li>擁有目標 (Having a purpose)</li>
+                    <li>獨特的身分認同 (A unique identity)</li>
+                </ul>
+                <span class="hero-list-title">行為特徵 (How do they behave?):</span>
+                <ul>
+                    <li>捍衛他人權利 (Stand up for people's rights)</li>
+                    <li>關心環境 (Care for the environment)</li>
+                    <li>喜歡角色扮演 (Like to role play)</li>
+                    <li>討論重要議題 (Discuss important issues)</li>
+                </ul>
+                <span class="hero-list-title">擅長 (What are they good at?):</span>
+                <ul>
+                    <li>看見可能性 (Seeing possibilities)</li>
+                    <li>提出新想法 (Coming up with new ideas)</li>
+                    <li>建立關係 (Building relationships)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="hero-detail warrior">
+            <div class="hero-icon" style="color: var(--warrior-orange);">
+                <i class="fas fa-fist-raised"></i>
+            </div>
+            <div class="hero-content">
+                <h3 style="color: var(--warrior-orange);">THE WARRIOR (戰士)</h3>
+                <span class="hero-list-title">核心需求 (Core Needs):</span>
+                <ul>
+                    <li>擁有自由 (Having freedom)</li>
+                    <li>產生影響力 (Making an impact)</li>
+                </ul>
+                <span class="hero-list-title">行為特徵 (How do they behave?):</span>
+                <ul>
+                    <li>勇於冒險並迅速行動 (Take risks and jump in quickly)</li>
+                    <li>適應改變 (Adapt to change easily)</li>
+                    <li>精力充沛且愛冒險 (Energetic and adventurous)</li>
+                    <li>與人談判 (Make deals and outwit others)</li>
+                </ul>
+                <span class="hero-list-title">擅長 (What are they good at?):</span>
+                <ul>
+                    <li>移動身體 (Moving their body)</li>
+                    <li>動手實作 (Using their hands)</li>
+                    <li>看見機會 (Seeing opportunities)</li>
+                    <li>表演與戰術遊戲 (Performing and playing tactical games)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="hero-detail guardian">
+            <div class="hero-icon" style="color: var(--guardian-blue);">
+                <i class="fas fa-hands-helping"></i>
+            </div>
+            <div class="hero-content">
+                <h3 style="color: var(--guardian-blue);">THE GUARDIAN (守護者)</h3>
+                <span class="hero-list-title">核心需求 (Core Needs):</span>
+                <ul>
+                    <li>歸屬感 (Belonging to a group)</li>
+                    <li>擁有角色與責任 (Having roles and responsibilities)</li>
+                </ul>
+                <span class="hero-list-title">行為特徵 (How do they behave?):</span>
+                <ul>
+                    <li>遵守規則 (Having rules to follow)</li>
+                    <li>感到安全 (Being safe and secure)</li>
+                    <li>知道接下來會發生什麼 (Knowing what is going to happen)</li>
+                    <li>樂於助人 (Being a helpful person)</li>
+                </ul>
+                <span class="hero-list-title">擅長 (What are they good at?):</span>
+                <ul>
+                    <li>制定規則 (Making up rules)</li>
+                    <li>保持條理 (Being organised)</li>
+                    <li>完成任務 (Completing tasks)</li>
+                    <li>團隊合作 (Being part of a group)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="hero-detail mastermind">
+            <div class="hero-icon" style="color: var(--mastermind-purple);">
+                <i class="fas fa-chess-knight"></i>
+            </div>
+            <div class="hero-content">
+                <h3 style="color: var(--mastermind-purple);">THE MASTERMIND (策劃者)</h3>
+                <span class="hero-list-title">核心需求 (Core Needs):</span>
+                <ul>
+                    <li>掌控局勢 (Being in control)</li>
+                    <li>增加知識 (Increasing their knowledge)</li>
+                </ul>
+                <span class="hero-list-title">行為特徵 (How do they behave?):</span>
+                <ul>
+                    <li>質疑專家與挑戰思維 (Question experts and challenge thinking)</li>
+                    <li>研究並查證事實 (Researching and checking for truth)</li>
+                    <li>獨立工作 (Work independently)</li>
+                    <li>學習迅速 (Learn quickly)</li>
+                </ul>
+                <span class="hero-list-title">擅長 (What are they good at?):</span>
+                <ul>
+                    <li>解決問題 (Solving problems)</li>
+                    <li>設計與創新 (Designing, innovating)</li>
+                    <li>運用數學與科技 (Using maths, science and technology)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: Quiz -->
+    <div id="quiz" class="container">
+        <h2><i class="fas fa-question-circle"></i> 尋找你的英雄類型 (Finding Your Hero Type)</h2>
+        <p>跟隨直覺，選擇最符合你的描述：</p>
+
+        <div id="quiz-step-1">
+            <h3>Q1. 你更傾向於...</h3>
+            <button class="quiz-btn" onclick="quizNext('Present')">
+                <strong><i class="fas fa-hand-holding"></i> 關注當下 (PRESENT)</strong><br>
+                <small>喜歡動手做、真實的人與地、明確的指令、談論現在發生的事。</small>
+            </button>
+            <button class="quiz-btn" onclick="quizNext('Future')">
+                <strong><i class="fas fa-rocket"></i> 關注未來 (FUTURE)</strong><br>
+                <small>喜歡解決複雜問題、科幻/奇幻、發明新科技、思考未來的可能性。</small>
+            </button>
+        </div>
+
+        <div id="quiz-step-2-present" style="display:none;">
+            <h3>Q2. 在生活中，你更像...</h3>
+            <button class="quiz-btn" onclick="showResult('Guardian')">
+                <strong><i class="fas fa-list-ol"></i> 有條理 (ORGANISED)</strong><br>
+                <small>準備充分、快速決策、努力完成項目、制定並遵守計畫。</small>
+            </button>
+            <button class="quiz-btn" onclick="showResult('Warrior')">
+                <strong><i class="fas fa-wind"></i> 靈活變通 (FLEXIBLE)</strong><br>
+                <small>容易忘記東西、拖延決定、愛玩、喜歡邊做邊改。</small>
+            </button>
+        </div>
+
+        <div id="quiz-step-2-future" style="display:none;">
+            <h3>Q2. 在做決定時，你傾向...</h3>
+            <button class="quiz-btn" onclick="showResult('Mastermind')">
+                <strong><i class="fas fa-lightbulb"></i> 理性思考 (THINKING)</strong><br>
+                <small>根據想法決策、希望公平與規則、誠實面對事實、因成就被讚賞。</small>
+            </button>
+            <button class="quiz-btn" onclick="showResult('Champion')">
+                <strong><i class="fas fa-heart"></i> 感性情感 (FEELING)</strong><br>
+                <small>根據感受決策、希望大家快樂、說話友善、因善良被讚賞。</small>
+            </button>
+        </div>
+
+        <!-- 結果顯示區 -->
+        <div id="final-result" class="quiz-result">
+            <h2 id="result-title" style="margin:0; border:none; color:#fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.2);"></h2>
+            <div id="result-icon" style="font-size: 5rem; margin: 20px;"></div>
+            <p id="result-desc" style="font-size:1.2rem; font-weight:bold;"></p>
+            <p id="result-detail" style="font-size:1rem; opacity:0.9;"></p>
+            <button class="quiz-btn" style="text-align:center; background:#fff; color:#333; margin-top:20px; width:auto; padding:10px 30px; display:inline-block;" onclick="resetQuiz()">
+                <i class="fas fa-redo"></i> 重新測驗
+            </button>
+        </div>
+        
+        <div style="margin-top: 50px; border-top: 2px dashed #ccc; padding-top: 30px;">
+            <h3><i class="fas fa-pen-fancy"></i> 旅程反思 (Reflecting on your Journey)</h3>
+            <p>既然知道了你的類型，當你回到已知的世界時，你會做什麼不同的改變？(What might you do differently?)</p>
+            <textarea id="reflection-text" style="width:100%; height:120px; padding:15px; border-radius:10px; border:2px solid #ccc; font-size:1.1rem; font-family:inherit;" placeholder="請在此寫下你的反思... 這將會印在你的證書上。"></textarea>
+        </div>
+
+        <div class="print-btn-container">
+            <button class="print-btn" onclick="printCertificate()">
+                <i class="fas fa-file-pdf"></i> 輸出學習成果證書
+            </button>
+        </div>
+    </div>
+
+    <!-- 吉祥物 -->
+    <img id="mascot" src="image/LiyuChillGuy.svg" alt="LiyuChillGuy" draggable="false">
+
+    <!-- ================= 證書 (PDF Only) ================= -->
+    <div id="certificate-view">
+        <div class="cert-inner-border">
+            <div class="cert-header">
+                <h1>Certificate of Hero's Journey</h1>
+                <p>英雄之旅學習成果證明</p>
+            </div>
+            
+            <div class="cert-body">
+                <div class="cert-row">
+                    <span class="cert-label">冒險者姓名：</span>
+                    <span class="cert-value" id="print-name">________</span>
+                </div>
+
+                <div class="cert-row">
+                    <span class="cert-label">覺醒英雄類型：</span>
+                    <span class="cert-value" id="print-hero-type">尚未測驗</span>
+                </div>
+
+                <div class="cert-row">
+                    <span class="cert-label">小木屋整潔得分：</span>
+                    <span class="cert-value"><span id="print-score">0</span> / 20 分</span>
+                </div>
+
+                <div class="cert-reflection-box">
+                    <span class="cert-reflection-title">英雄的反思與承諾 (Reflection)：</span>
+                    <div id="print-reflection" style="white-space: pre-wrap;">(學員未填寫心得)</div>
+                </div>
+            </div>
+
+            <div class="cert-footer">
+                <div>
+                    <img class="cert-mascot-img" src="image/LiyuChillGuy.svg" alt="Mascot Signature">
+                    <div style="font-size: 0.8rem; color: #666; margin-top:5px;">© Liyuchiutiger Gongminshen</div>
+                </div>
+                <div class="cert-signature">
+                    <div class="line"></div>
+                    <div>導師 / 見證人簽名</div>
+                </div>
+                <div class="cert-signature">
+                    <div class="line"></div>
+                    <div>日期</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Copyright © Liyuchiutiger Gongminshen
+    </footer>
+
+    <script>
+        // --- 1. 導覽功能 ---
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(el => el.classList.remove('active-section'));
+            document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active-section');
+            
+            const navMap = { 'intro':0, 'prep':1, 'culture':2, 'types':3, 'quiz':4 };
+            if(navMap[id] !== undefined) {
+                document.querySelectorAll('nav button')[navMap[id]].classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 2. 檢查表邏輯 (完整項目) ---
+        const tasks = [
+            "整理床鋪 (Make beds)",
+            "清潔浴室區域 (Clean bathroom area)",
+            "清掃室內與室外地板 (Sweep floors inside and out)",
+            "將垃圾放入垃圾桶 (Put rubbish in the bin)",
+            "沖馬桶 (Flush toilet)",
+            "晾乾濕衣服 (Hang wet clothes out)",
+            "濕鞋整齊放門外 (Put wet shoes neatly outside)",
+            "包包關好放床下 (Close bags and place under beds)",
+            "開窗簾，關燈扇 (Open curtains, lights/fans off)",
+            "水瓶與日記放在桌上 (Place water bottles & journals on table)"
+        ];
+        
+        const checklistContainer = document.getElementById('checklist-container');
+        const scoreDisplay = document.getElementById('current-score');
+
+        tasks.forEach((task, index) => {
+            const div = document.createElement('div');
+            div.className = 'checklist-item';
+            div.innerHTML = `
+                <input type="checkbox" id="task-${index}" onchange="updateScore()">
+                <label for="task-${index}">${task}</label>
+            `;
+            checklistContainer.appendChild(div);
+        });
+
+        function updateScore() {
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            scoreDisplay.innerText = checked * 2;
+        }
+
+        // --- 3. 語言卡片 (完整單字庫) ---
+        const generalWords = [
+            { y: "Jingeri", e: "Hello", c: "你好" },
+            { y: "Jingi wahlu", e: "How are you", c: "你好嗎" },
+            { y: "Nyanyabu", e: "See you", c: "再見" },
+            { y: "Nya-nyah", e: "Take care", c: "保重" },
+            { y: "Baugull", e: "Good", c: "好" },
+            { y: "Baugull bujera", e: "Good morning", c: "早安" },
+            { y: "Baugull wanyi", e: "Thank you", c: "謝謝" },
+            { y: "Jimbelung", e: "Friend", c: "朋友" },
+            { y: "Yalburu", e: "Happy", c: "快樂" },
+            { y: "Bugoram", e: "Wonderful", c: "美好" },
+            { y: "Garul", e: "Tired", c: "累" },
+            { y: "Yilen", e: "Very", c: "非常" },
+            { y: "Yilen baugull", e: "Very good", c: "非常好" },
+            { y: "Wunah binung jurih", e: "Don't eavesdrop", c: "不要偷聽" }
+        ];
+
+        const natureWords = [
+            { y: "Gwong", e: "Water", c: "水" },
+            { y: "Yarrabum", e: "Waves", c: "波浪" },
+            { y: "Ballun-ballun", e: "Creek", c: "小溪" },
+            { y: "Garabi", e: "Small creek", c: "小小溪" },
+            { y: "Yarong", e: "Sand", c: "沙子" },
+            { y: "Kabill", e: "Beautiful", c: "美麗" },
+            { y: "Nabehla bunburrah", e: "Playing at beach", c: "在海邊玩" }
+        ];
+
+        const dailyWords = [
+            { y: "Yilnan baugull", e: "Pleased / Satisfied", c: "滿意" },
+            { y: "Jarla", e: "Food", c: "食物" },
+            { y: "Nyungai", e: "Day", c: "白天" },
+            { y: "Parabang", e: "Daybreak", c: "破曉" },
+            { y: "Yinala", e: "Night", c: "夜晚" },
+            { y: "Barang", e: "Today", c: "今天" },
+            { y: "Mobo", e: "Tomorrow", c: "明天" },
+            { y: "Yau", e: "Yes", c: "是" },
+            { y: "Yau'ga", e: "Yes please", c: "好的，麻煩了" },
+            { y: "Yagumm", e: "No", c: "不" }
+        ];
+
+        function createCards(data, containerId) {
+            const container = document.getElementById(containerId);
+            data.forEach(w => {
+                const card = document.createElement('div');
+                card.className = 'flip-card';
+                card.onclick = function() { this.classList.toggle('flipped'); };
+                card.innerHTML = `
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="word-yugambeh">${w.y}</div>
+                            <div style="font-size:0.8rem; color:#888;">(點擊翻轉)</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="word-meaning">${w.c}</div>
+                            <div style="font-size:0.9rem; margin-top:5px;">${w.e}</div>
+                        </div>
+                    </div>`;
+                container.appendChild(card);
+            });
+        }
+
+        createCards(generalWords, 'lang-grid-general');
+        createCards(natureWords, 'lang-grid-nature');
+        createCards(dailyWords, 'lang-grid-daily');
+
+        // --- 4. 測驗邏輯 ---
+        let myHero = "";
+
+        function quizNext(choice) {
+            document.getElementById('quiz-step-1').style.display = 'none';
+            if (choice === 'Present') {
+                document.getElementById('quiz-step-2-present').style.display = 'block';
+            } else {
+                document.getElementById('quiz-step-2-future').style.display = 'block';
+            }
+        }
+
+        function showResult(type) {
+            document.getElementById('quiz-step-2-present').style.display = 'none';
+            document.getElementById('quiz-step-2-future').style.display = 'none';
+            
+            const resultDiv = document.getElementById('final-result');
+            const title = document.getElementById('result-title');
+            const icon = document.getElementById('result-icon');
+            const desc = document.getElementById('result-desc');
+            const detail = document.getElementById('result-detail');
+
+            resultDiv.style.display = 'block';
+
+            if (type === 'Guardian') {
+                resultDiv.style.background = 'linear-gradient(135deg, var(--guardian-blue), #1976d2)';
+                title.innerText = "你是：守護者 (GUARDIAN)";
+                icon.innerHTML = '<i class="fas fa-shield-alt"></i>';
+                desc.innerText = "可靠、安全且樂於助人 (Reliable & Helpful)";
+                detail.innerText = "你喜歡規則和歸屬感，是團隊中最堅強的後盾。";
+                myHero = "守護者 (Guardian)";
+            } else if (type === 'Warrior') {
+                resultDiv.style.background = 'linear-gradient(135deg, var(--warrior-orange), #f57c00)';
+                title.innerText = "你是：戰士 (WARRIOR)";
+                icon.innerHTML = '<i class="fas fa-fire"></i>';
+                desc.innerText = "充滿活力，勇於冒險 (Energetic & Adventurous)";
+                detail.innerText = "你喜歡自由與挑戰，隨時準備好面對未知的冒險。";
+                myHero = "戰士 (Warrior)";
+            } else if (type === 'Mastermind') {
+                resultDiv.style.background = 'linear-gradient(135deg, var(--mastermind-purple), #7b1fa2)';
+                title.innerText = "你是：策劃者 (MASTERMIND)";
+                icon.innerHTML = '<i class="fas fa-chess-knight"></i>';
+                desc.innerText = "追求真理與創新 (Truth & Innovation)";
+                detail.innerText = "你喜歡掌控局勢，運用智慧解決複雜的問題。";
+                myHero = "策劃者 (Mastermind)";
+            } else if (type === 'Champion') {
+                resultDiv.style.background = 'linear-gradient(135deg, var(--champion-green), #388e3c)';
+                title.innerText = "你是：冠軍 (CHAMPION)";
+                icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                desc.innerText = "為了理想奮鬥 (Fighting for Ideals)";
+                detail.innerText = "你擁有獨特的目標，關心他人與環境，希望世界更美好。";
+                myHero = "冠軍 (Champion)";
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('final-result').style.display = 'none';
+            document.getElementById('quiz-step-1').style.display = 'block';
+            myHero = "";
+        }
+
+        // --- 5. PDF 輸出 ---
+        function printCertificate() {
+            // 取得資料
+            const name = document.getElementById('student-name').value;
+            const score = document.getElementById('current-score').innerText;
+            const reflection = document.getElementById('reflection-text').value;
+
+            if(!name) {
+                alert("請先在頁面最上方輸入你的姓名喔！");
+                window.scrollTo({top:0, behavior:'smooth'});
+                return;
+            }
+
+            // 填入證書
+            document.getElementById('print-name').innerText = name;
+            document.getElementById('print-score').innerText = score;
+            document.getElementById('print-hero-type').innerText = myHero || "尚未測驗";
+            
+            // 根據類型變色
+            const printType = document.getElementById('print-hero-type');
+            if(myHero.includes("Guardian")) printType.style.color = "#1976d2";
+            else if(myHero.includes("Warrior")) printType.style.color = "#f57c00";
+            else if(myHero.includes("Mastermind")) printType.style.color = "#7b1fa2";
+            else if(myHero.includes("Champion")) printType.style.color = "#388e3c";
+            else printType.style.color = "#333";
+
+            document.getElementById('print-reflection').innerText = reflection || "(學員太害羞了，沒有寫下反思)";
+
+            // 列印
+            window.print();
+        }
+
+        // --- 6. 吉祥物拖曳 ---
+        const mascot = document.getElementById("mascot");
+        let isDragging = false, offsetX, offsetY;
+
+        // Mouse Events
+        mascot.addEventListener("mousedown", (e) => {
+            isDragging = true;
+            offsetX = e.clientX - mascot.getBoundingClientRect().left;
+            offsetY = e.clientY - mascot.getBoundingClientRect().top;
+            mascot.style.cursor = "grabbing";
+            mascot.style.animation = "none";
+        });
+        document.addEventListener("mousemove", (e) => {
+            if (isDragging) {
+                e.preventDefault();
+                mascot.style.left = (e.clientX - offsetX) + "px";
+                mascot.style.top = (e.clientY - offsetY) + "px";
+            }
+        });
+        document.addEventListener("mouseup", () => {
+            if(isDragging) {
+                isDragging = false;
+                mascot.style.cursor = "grab";
+                mascot.style.animation = "neonPulse 1.5s infinite alternate, jitter 3s infinite";
+            }
+        });
+
+        // Touch Events
+        mascot.addEventListener("touchstart", (e) => {
+            isDragging = true;
+            const t = e.touches[0];
+            offsetX = t.clientX - mascot.getBoundingClientRect().left;
+            offsetY = t.clientY - mascot.getBoundingClientRect().top;
+            mascot.style.animation = "none";
+        }, {passive: false});
+        document.addEventListener("touchmove", (e) => {
+            if (isDragging) {
+                e.preventDefault();
+                const t = e.touches[0];
+                mascot.style.left = (t.clientX - offsetX) + "px";
+                mascot.style.top = (t.clientY - offsetY) + "px";
+            }
+        }, {passive: false});
+        document.addEventListener("touchend", () => {
+            isDragging = false;
+            mascot.style.animation = "neonPulse 1.5s infinite alternate, jitter 3s infinite";
+        });
+
+    </script>
+</body>
+</html>
